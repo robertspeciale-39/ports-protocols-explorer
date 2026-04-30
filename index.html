@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ports & Protocols Explorer | West CTA Cybersecurity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Oxanium:wght@300;400;600;800&family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&family=Courier+Prime:wght@400;700&family=Space+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* ============================================================
+   THEME 1: MATRIX / CYBER
+   ============================================================ */
+body.matrix {
+  --bg:           #000000;
+  --bg2:          #050f05;
+  --bg3:          #071207;
+  --primary:      #009c00;
+  --primary-dim:  #006400;
+  --glow:         #00ff41;
+  --glow-rgba:    rgba(0,255,65,0.35);
+  --text:         #00cc00;
+  --text-dim:     #005500;
+  --text-bright:  #00ff41;
+  --panel-bg:     rgba(0,18,0,0.90);
+  --panel-border: rgba(0,156,0,0.45);
+  --btn-bg:       rgba(0,35,0,0.65);
+  --btn-border:   rgba(0,156,0,0.5);
+  --btn-hover-bg: rgba(0,60,0,0.8);
+  --tag-tcp:      rgba(0,80,0,0.7);
+  --tag-udp:      rgba(0,50,40,0.7);
+  --tag-both:     rgba(0,40,60,0.7);
+  --tag-tcp-text: #00ff41;
+  --tag-udp-text: #00ffcc;
+  --tag-both-text:#00ccff;
+  --search-bg:    rgba(0,30,0,0.8);
+  --cat-active:   #009c00;
+  --cat-text:     #00cc00;
+  --font-display: 'Orbitron', monospace;
+  --font-body:    'Rajdhani', sans-serif;
+  --font-mono:    'Share Tech Mono', monospace;
+  --scanline: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+}
+
+/* ============================================================
+   THEME 2: NEON DUSK — Warm amber/orange terminal
+   Inspired by old amber phosphor monitors + synthwave sunset
+   ============================================================ */
+body.neon-dusk {
+  --bg:           #0d0800;
+  --bg2:          #150e00;
+  --bg3:          #1c1200;
+  --primary:      #ff8c00;
+  --primary-dim:  #994f00;
+  --glow:         #ffb347;
+  --glow-rgba:    rgba(255,140,0,0.35);
+  --text:         #e8a020;
+  --text-dim:     #7a4a00;
+  --text-bright:  #ffcc66;
+  --panel-bg:     rgba(20,10,0,0.92);
+  --panel-border: rgba(255,140,0,0.4);
+  --btn-bg:       rgba(40,18,0,0.70);
+  --btn-border:   rgba(255,140,0,0.45);
+  --btn-hover-bg: rgba(70,30,0,0.85);
+  --tag-tcp:      rgba(80,30,0,0.7);
+  --tag-udp:      rgba(50,20,40,0.7);
+  --tag-both:     rgba(30,10,60,0.7);
+  --tag-tcp-text: #ffb347;
+  --tag-udp-text: #ff6eb4;
+  --tag-both-text:#bb99ff;
+  --search-bg:    rgba(30,14,0,0.85);
+  --cat-active:   #ff8c00;
+  --cat-text:     #e8a020;
+  --font-display: 'Orbitron', monospace;
+  --font-body:    'Rajdhani', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+  --scanline: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.06) 2px,
+    rgba(0,0,0,0.06) 4px
+  );
+}
+
+/* ============================================================
+   THEME 3: ARCTIC TERMINAL — Ice-blue dark theme
+   Clean cryogenic aesthetic, like a cold war ops center
+   ============================================================ */
+body.arctic {
+  --bg:           #020b14;
+  --bg2:          #041525;
+  --bg3:          #071e33;
+  --primary:      #00b4d8;
+  --primary-dim:  #005f7a;
+  --glow:         #90e0ef;
+  --glow-rgba:    rgba(0,180,216,0.30);
+  --text:         #72b8d4;
+  --text-dim:     #1e4f6a;
+  --text-bright:  #caf0f8;
+  --panel-bg:     rgba(2,12,22,0.92);
+  --panel-border: rgba(0,180,216,0.35);
+  --btn-bg:       rgba(4,25,45,0.70);
+  --btn-border:   rgba(0,180,216,0.40);
+  --btn-hover-bg: rgba(4,40,65,0.85);
+  --tag-tcp:      rgba(0,40,80,0.7);
+  --tag-udp:      rgba(0,60,50,0.7);
+  --tag-both:     rgba(30,0,80,0.7);
+  --tag-tcp-text: #90e0ef;
+  --tag-udp-text: #00ffc8;
+  --tag-both-text:#b8a0ff;
+  --search-bg:    rgba(2,18,35,0.85);
+  --cat-active:   #00b4d8;
+  --cat-text:     #72b8d4;
+  --font-display: 'Orbitron', monospace;
+  --font-body:    'Rajdhani', sans-serif;
+  --font-mono:    'Courier Prime', monospace;
+  --scanline: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.05) 2px,
+    rgba(0,0,0,0.05) 4px
+  );
+}
+
+/* ============================================================
+   GLOBAL STYLES
+   ============================================================ */
+body {
+  background-color: var(--bg);
+  background-image: var(--scanline);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  min-height: 100vh;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--primary-dim); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+#app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 2rem;
+  background: var(--panel-bg);
+  border-bottom: 1px solid var(--panel-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--text-bright);
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 14px var(--glow-rgba);
+}
+
+.header-sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+
+/* Theme Switcher */
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  margin-right: 4px;
+}
+
+.theme-btn {
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 4px 12px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: all 0.2s;
+  border-radius: 2px;
+}
+
+.theme-btn:hover,
+.theme-btn.active {
+  background: var(--btn-hover-bg);
+  border-color: var(--primary);
+  color: var(--text-bright);
+  box-shadow: 0 0 8px var(--glow-rgba);
+}
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+#main-content {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 0;
+  min-height: calc(100vh - 56px);
+}
+
+/* ============================================================
+   SEARCH + FILTER (TOP BAR)
+   ============================================================ */
+#search-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 2rem;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--panel-border);
+  flex-wrap: wrap;
+}
+
+#search-input {
+  background: var(--search-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--text-bright);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 7px 14px;
+  width: 280px;
+  letter-spacing: 0.05em;
+  outline: none;
+  border-radius: 2px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#search-input::placeholder { color: var(--text-dim); }
+
+#search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px var(--glow-rgba);
+}
+
+.filter-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+.filter-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 4px 12px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: all 0.18s;
+  border-radius: 2px;
+}
+
+.filter-btn:hover { color: var(--text); border-color: var(--primary-dim); }
+
+.filter-btn.active {
+  background: var(--btn-hover-bg);
+  border-color: var(--primary);
+  color: var(--text-bright);
+  box-shadow: 0 0 8px var(--glow-rgba);
+}
+
+.port-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+}
+
+.port-count span { color: var(--text-bright); }
+
+/* ============================================================
+   LEFT PANEL — CATEGORY NAV
+   ============================================================ */
+#cat-panel {
+  background: var(--panel-bg);
+  border-right: 1px solid var(--panel-border);
+  padding: 1.2rem 0;
+  overflow-y: auto;
+  height: calc(100vh - 56px - 54px);
+  position: sticky;
+  top: calc(56px + 54px);
+}
+
+.panel-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--text-dim);
+  letter-spacing: 0.14em;
+  padding: 0 1.2rem 0.5rem;
+}
+
+.cat-section-header {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--primary-dim);
+  letter-spacing: 0.16em;
+  padding: 0.8rem 1.2rem 0.3rem;
+  text-transform: uppercase;
+  border-top: 1px solid rgba(128,128,128,0.12);
+  margin-top: 0.5rem;
+}
+
+.cat-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-left: 2px solid transparent;
+  color: var(--text-dim);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s;
+}
+
+.cat-btn .cat-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  background: var(--btn-bg);
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+
+.cat-btn:hover {
+  color: var(--text);
+  background: var(--btn-bg);
+  border-left-color: var(--primary-dim);
+}
+
+.cat-btn.active {
+  color: var(--text-bright);
+  background: var(--btn-hover-bg);
+  border-left-color: var(--primary);
+  text-shadow: 0 0 8px var(--glow-rgba);
+}
+
+.cat-btn.active .cat-count {
+  color: var(--text-bright);
+}
+
+/* ============================================================
+   RIGHT PANEL — PORT TABLE
+   ============================================================ */
+#port-panel {
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+  height: calc(100vh - 56px - 54px);
+}
+
+.category-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.category-heading h2 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--text-bright);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 12px var(--glow-rgba);
+}
+
+.category-heading .cat-desc {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+}
+
+/* Port grid */
+.port-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.port-card {
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 3px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: all 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+
+.port-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--primary-dim);
+  transition: background 0.18s, box-shadow 0.18s;
+}
+
+.port-card:hover {
+  background: var(--btn-hover-bg);
+  border-color: var(--primary);
+  transform: translateX(2px);
+}
+
+.port-card:hover::before {
+  background: var(--glow);
+  box-shadow: 0 0 8px var(--glow-rgba);
+}
+
+.port-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.port-number {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  min-width: 56px;
+  letter-spacing: 0.02em;
+}
+
+.port-name {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  flex: 1;
+}
+
+.proto-tag {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  padding: 2px 7px;
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.proto-tcp  { background: var(--tag-tcp);  color: var(--tag-tcp-text); }
+.proto-udp  { background: var(--tag-udp);  color: var(--tag-udp-text); }
+.proto-both { background: var(--tag-both); color: var(--tag-both-text); }
+
+.port-desc {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* Expanded card detail */
+.port-detail {
+  display: none;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--panel-border);
+}
+
+.port-detail.open { display: block; }
+
+.detail-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+}
+
+.detail-key {
+  color: var(--primary);
+  min-width: 80px;
+  letter-spacing: 0.06em;
+}
+
+.detail-val {
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.detail-val .exam-badge {
+  display: inline-block;
+  background: var(--tag-tcp);
+  color: var(--tag-tcp-text);
+  font-size: 0.55rem;
+  padding: 1px 6px;
+  border-radius: 2px;
+  margin-left: 6px;
+  letter-spacing: 0.06em;
+}
+
+/* No results */
+.no-results {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  padding: 2rem;
+  text-align: center;
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   DRILL MODE OVERLAY
+   ============================================================ */
+#drill-btn {
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 4px 14px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: all 0.2s;
+  border-radius: 2px;
+}
+
+#drill-btn:hover {
+  border-color: var(--primary);
+  color: var(--text-bright);
+  box-shadow: 0 0 8px var(--glow-rgba);
+  background: var(--btn-hover-bg);
+}
+
+#drill-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+#drill-overlay.open { display: flex; }
+
+.drill-card {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  width: min(520px, 90vw);
+  padding: 2.5rem;
+  box-shadow: 0 0 40px var(--glow-rgba);
+  text-align: center;
+}
+
+.drill-mode-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--text-dim);
+  letter-spacing: 0.16em;
+  margin-bottom: 1.5rem;
+}
+
+.drill-question {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--text-bright);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 20px var(--glow-rgba);
+}
+
+.drill-question-sub {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+  letter-spacing: 0.06em;
+}
+
+.drill-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.drill-choice {
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 12px 10px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  transition: all 0.18s;
+  line-height: 1.4;
+}
+
+.drill-choice:hover { border-color: var(--primary); color: var(--text-bright); background: var(--btn-hover-bg); }
+.drill-choice.correct { border-color: #00cc44 !important; color: #00ff88 !important; background: rgba(0,80,30,0.6) !important; box-shadow: 0 0 12px rgba(0,200,70,0.3); }
+.drill-choice.wrong   { border-color: #cc2200 !important; color: #ff6644 !important; background: rgba(80,0,0,0.6) !important; }
+.drill-choice:disabled { cursor: default; }
+
+.drill-feedback {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  min-height: 1.5rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.drill-feedback.good { color: #00ff88; }
+.drill-feedback.bad  { color: #ff6644; }
+
+.drill-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.drill-ctrl-btn {
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 6px 18px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+  transition: all 0.18s;
+}
+
+.drill-ctrl-btn:hover {
+  border-color: var(--primary);
+  color: var(--text-bright);
+  background: var(--btn-hover-bg);
+}
+
+.drill-score {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  margin-top: 1rem;
+}
+
+.drill-score span { color: var(--text-bright); }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.port-card { animation: fadeIn 0.2s ease both; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+  color: var(--glow);
+}
+
+</style>
+</head>
+<body class="matrix">
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header id="app-header">
+  <div>
+    <div class="header-title">Ports &amp; Protocols Explorer<span class="cursor"></span></div>
+    <div class="header-sub">// CompTIA Network+ N10-009 Aligned // West CTA Cybersecurity</div>
+  </div>
+  <div class="theme-switcher">
+    <span class="theme-label">THEME:</span>
+    <button class="theme-btn active" onclick="setTheme('matrix',this)">Matrix</button>
+    <button class="theme-btn" onclick="setTheme('neon-dusk',this)">Neon Dusk</button>
+    <button class="theme-btn" onclick="setTheme('arctic',this)">Arctic</button>
+  </div>
+</header>
+
+<!-- ============================================================
+     SEARCH + FILTER BAR
+     ============================================================ -->
+<div id="search-bar">
+  <input id="search-input" type="text" placeholder="Search port, protocol, or keyword..." oninput="applyFilters()" autocomplete="off" spellcheck="false" />
+  <span class="filter-label">PROTOCOL:</span>
+  <div class="filter-btns">
+    <button class="filter-btn active" onclick="setProtoFilter('all',this)">ALL</button>
+    <button class="filter-btn" onclick="setProtoFilter('tcp',this)">TCP</button>
+    <button class="filter-btn" onclick="setProtoFilter('udp',this)">UDP</button>
+    <button class="filter-btn" onclick="setProtoFilter('both',this)">TCP+UDP</button>
+  </div>
+  <button id="drill-btn" onclick="startDrill()">⚡ DRILL MODE</button>
+  <div class="port-count">Showing <span id="count-display">0</span> entries</div>
+</div>
+
+<!-- ============================================================
+     MAIN CONTENT GRID
+     ============================================================ -->
+<div id="main-content">
+
+  <!-- LEFT: Category Panel -->
+  <div id="cat-panel">
+    <div class="panel-label">// PORT CATEGORIES</div>
+    <div id="cat-list"></div>
+  </div>
+
+  <!-- RIGHT: Port Table -->
+  <div id="port-panel">
+    <div id="port-display"></div>
+  </div>
+
+</div>
+
+<!-- ============================================================
+     DRILL MODE OVERLAY
+     ============================================================ -->
+<div id="drill-overlay">
+  <div class="drill-card">
+    <div class="drill-mode-label">// DRILL MODE — FLASHCARD QUIZ</div>
+    <div class="drill-question" id="drill-q">PORT 80</div>
+    <div class="drill-question-sub" id="drill-q-sub">What protocol uses this port?</div>
+    <div class="drill-choices" id="drill-choices"></div>
+    <div class="drill-feedback" id="drill-feedback"></div>
+    <div class="drill-controls">
+      <button class="drill-ctrl-btn" onclick="nextDrill()">NEXT →</button>
+      <button class="drill-ctrl-btn" onclick="closeDrill()">✕ EXIT</button>
+    </div>
+    <div class="drill-score">Score: <span id="drill-score-display">0 / 0</span></div>
+  </div>
+</div>
+
+
+<script>
+// ============================================================
+//  DATA: All ports & protocols
+// ============================================================
+const categories = [
+  {
+    id: 'web',
+    name: 'Web & Transfer',
+    desc: 'HTTP, HTTPS, FTP — the backbone of internet communication',
+    section: 'APPLICATION LAYER',
+    ports: [
+      { port: 20,  name: 'FTP-DATA',  proto: 'tcp',  desc: 'File Transfer Protocol — data channel',
+        full: 'Transfers actual file data between client and server. The data connection is opened on port 20 once control is established on port 21.',
+        use: 'Uploading files to a web server; legacy file sharing',
+        exam: 'N+, CCNA', osi: 'Application (L7)' },
+      { port: 21,  name: 'FTP',       proto: 'tcp',  desc: 'File Transfer Protocol — control channel',
+        full: 'Manages FTP session commands (login, directory listing, file requests). Sends credentials in plaintext — replaced by SFTP/FTPS in secure environments.',
+        use: 'Legacy file transfers; web hosting uploads',
+        exam: 'N+, CCNA', osi: 'Application (L7)' },
+      { port: 22,  name: 'SSH / SFTP',proto: 'tcp',  desc: 'Secure Shell — encrypted remote access + file transfer',
+        full: 'SSH provides encrypted terminal access to remote systems. SFTP (SSH File Transfer Protocol) uses the same port for secure file transfers. Replaces Telnet and FTP.',
+        use: 'Remote server admin; secure file transfer',
+        exam: 'N+, CCNA, Security+', osi: 'Application (L7)' },
+      { port: 23,  name: 'TELNET',    proto: 'tcp',  desc: 'Unencrypted remote terminal — legacy, insecure',
+        full: 'Provides terminal access to remote devices but sends everything — including passwords — in cleartext. Replaced by SSH for all modern use cases.',
+        use: 'Legacy router/switch access (avoid); still tested on exams',
+        exam: 'N+, CCNA', osi: 'Application (L7)' },
+      { port: 80,  name: 'HTTP',      proto: 'tcp',  desc: 'HyperText Transfer Protocol — unencrypted web traffic',
+        full: 'The foundation of data communication on the web. Transfers HTML, images, and other web content. All data travels in plaintext — no encryption.',
+        use: 'Standard web browsing (non-secure)',
+        exam: 'N+, CCNA', osi: 'Application (L7)' },
+      { port: 443, name: 'HTTPS',     proto: 'tcp',  desc: 'HTTP Secure — TLS-encrypted web traffic',
+        full: 'HTTP over TLS/SSL. Encrypts all web traffic between browser and server. Standard for all modern websites. Uses digital certificates to verify server identity.',
+        use: 'Online banking, shopping, all secure web browsing',
+        exam: 'N+, CCNA, Security+', osi: 'Application (L7)' },
+      { port: 8080, name: 'HTTP-ALT', proto: 'tcp',  desc: 'Alternate HTTP port — common for web proxies',
+        full: 'Alternative port for HTTP traffic, frequently used by web application servers, development environments, and proxy servers when port 80 is unavailable.',
+        use: 'Web proxies; dev servers; alternate web apps',
+        exam: 'N+', osi: 'Application (L7)' },
+    ]
+  },
+  {
+    id: 'email',
+    name: 'Email',
+    desc: 'SMTP, POP3, IMAP — sending and receiving email',
+    section: 'APPLICATION LAYER',
+    ports: [
+      { port: 25,  name: 'SMTP',      proto: 'tcp',  desc: 'Simple Mail Transfer Protocol — sending email server-to-server',
+        full: 'The standard protocol for sending email between mail servers (MTA to MTA). Also used by email clients to submit mail, though ports 587/465 are now preferred for client submission.',
+        use: 'Server-to-server email relay',
+        exam: 'N+, CCNA', osi: 'Application (L7)' },
+      { port: 110, name: 'POP3',      proto: 'tcp',  desc: 'Post Office Protocol v3 — download email from server',
+        full: 'Downloads email from a mail server to a local client, typically deleting it from the server afterward. Does not support folder sync. Being replaced by IMAP.',
+        use: 'Offline email reading; single-device setups',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 143, name: 'IMAP',      proto: 'tcp',  desc: 'Internet Message Access Protocol — sync email across devices',
+        full: 'Allows email clients to access and manage mail stored on a server. Supports folders, flags, and multi-device sync. Mail stays on the server.',
+        use: 'Gmail, Outlook — multi-device email clients',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 465, name: 'SMTPS',     proto: 'tcp',  desc: 'SMTP over SSL — legacy encrypted email submission',
+        full: 'Original method for sending email securely by wrapping SMTP in SSL/TLS from the start of the connection. Largely replaced by port 587 with STARTTLS.',
+        use: 'Secure email client submission (legacy)',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 587, name: 'SMTP-Sub',  proto: 'tcp',  desc: 'SMTP submission — modern authenticated email sending',
+        full: 'The modern standard port for email clients to submit mail to a server using STARTTLS for encryption and authentication. Preferred over port 25 and 465.',
+        use: 'Thunderbird, Outlook client email submission',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 993, name: 'IMAPS',     proto: 'tcp',  desc: 'IMAP over SSL/TLS — encrypted email sync',
+        full: 'IMAP secured with TLS encryption. Provides the same multi-device mail sync as IMAP but with an encrypted connection from the start.',
+        use: 'Secure multi-device email sync',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 995, name: 'POP3S',     proto: 'tcp',  desc: 'POP3 over SSL/TLS — encrypted email download',
+        full: 'POP3 secured with TLS encryption. Provides the same download-and-delete behavior as POP3 but with an encrypted connection.',
+        use: 'Secure offline email retrieval',
+        exam: 'N+', osi: 'Application (L7)' },
+    ]
+  },
+  {
+    id: 'dns-dhcp',
+    name: 'DNS & DHCP',
+    desc: 'Name resolution and automatic IP assignment',
+    section: 'APPLICATION LAYER',
+    ports: [
+      { port: 53,  name: 'DNS',       proto: 'both', desc: 'Domain Name System — resolves hostnames to IP addresses',
+        full: 'Translates human-readable domain names (google.com) into IP addresses. Uses UDP for standard queries (fast); switches to TCP for responses over 512 bytes or zone transfers.',
+        use: 'Every internet connection — typing any URL',
+        exam: 'N+, CCNA, Security+', osi: 'Application (L7)' },
+      { port: 67,  name: 'DHCP-Srv',  proto: 'udp',  desc: 'DHCP Server — assigns IP addresses to clients',
+        full: 'DHCP server listens on port 67. When a device joins a network it broadcasts a DISCOVER message; the server responds on port 68 with an IP offer. DORA process: Discover, Offer, Request, Acknowledge.',
+        use: 'Home routers; enterprise DHCP servers',
+        exam: 'N+, CCNA', osi: 'Application (L7)' },
+      { port: 68,  name: 'DHCP-Cli',  proto: 'udp',  desc: 'DHCP Client — receives IP address from server',
+        full: 'DHCP client listens on port 68 for IP address offers from a DHCP server. The client broadcasts on 67, and the server responds to 68.',
+        use: 'Any device obtaining an IP automatically',
+        exam: 'N+, CCNA', osi: 'Application (L7)' },
+      { port: 546, name: 'DHCPv6-Cli',proto: 'udp',  desc: 'DHCPv6 Client — IPv6 address assignment client port',
+        full: 'DHCPv6 client listens on port 546 for IPv6 address assignment. Used in stateful DHCPv6 where the server assigns full IPv6 addresses (vs SLAAC for stateless).',
+        use: 'IPv6 enterprise networks',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 547, name: 'DHCPv6-Srv',proto: 'udp',  desc: 'DHCPv6 Server — IPv6 address assignment server port',
+        full: 'DHCPv6 server listens on port 547. Assigns IPv6 addresses, DNS server info, and other network parameters to DHCPv6 clients.',
+        use: 'IPv6 enterprise DHCP servers',
+        exam: 'N+', osi: 'Application (L7)' },
+    ]
+  },
+  {
+    id: 'network-mgmt',
+    name: 'Network Management',
+    desc: 'SNMP, NTP, Syslog — keeping the network healthy and in sync',
+    section: 'MANAGEMENT',
+    ports: [
+      { port: 161, name: 'SNMP',      proto: 'udp',  desc: 'Simple Network Management Protocol — poll device stats',
+        full: 'Used by network management systems to query and configure routers, switches, printers, etc. The manager sends GET requests to port 161 on the agent device. SNMP v3 adds authentication and encryption.',
+        use: 'SolarWinds, PRTG, Nagios monitoring',
+        exam: 'N+, CCNA', osi: 'Application (L7)' },
+      { port: 162, name: 'SNMP-Trap', proto: 'udp',  desc: 'SNMP Trap — device sends unsolicited alerts to manager',
+        full: 'Instead of being polled, a device with SNMP traps enabled will proactively send alerts to the manager on port 162 when something significant happens (link down, high CPU, etc.).',
+        use: 'Alerting NOC when a switch port goes down',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 123, name: 'NTP',       proto: 'udp',  desc: 'Network Time Protocol — synchronize clocks',
+        full: 'Synchronizes clocks across network devices to within milliseconds of each other. Critical for log correlation, Kerberos authentication, and certificate validation. Uses a stratum hierarchy of time sources.',
+        use: 'All network devices; Active Directory; security logs',
+        exam: 'N+, CCNA', osi: 'Application (L7)' },
+      { port: 514, name: 'SYSLOG',    proto: 'udp',  desc: 'System logging — centralized log collection',
+        full: 'Sends log messages from network devices and servers to a centralized syslog server. Messages include severity levels (0=Emergency to 7=Debug). Uses UDP by default (no delivery guarantee).',
+        use: 'SIEM systems; centralized network logging',
+        exam: 'N+, CCNA', osi: 'Application (L7)' },
+      { port: 6514, name: 'SYSLOG-TLS',proto: 'tcp', desc: 'Syslog over TLS — encrypted log transport',
+        full: 'Encrypted version of Syslog using TLS over TCP for reliable, secure log transmission. Preferred in environments where log integrity and confidentiality matter.',
+        use: 'Secure SIEM log forwarding',
+        exam: 'N+', osi: 'Application (L7)' },
+    ]
+  },
+  {
+    id: 'remote',
+    name: 'Remote Access',
+    desc: 'RDP, VNC, Telnet — accessing systems from a distance',
+    section: 'MANAGEMENT',
+    ports: [
+      { port: 3389, name: 'RDP',      proto: 'tcp',  desc: 'Remote Desktop Protocol — Microsoft GUI remote access',
+        full: 'Microsoft\'s proprietary protocol for full graphical remote desktop access to Windows machines. Frequently targeted by attackers — should be behind VPN or MFA. Uses NLA (Network Level Authentication) in modern deployments.',
+        use: 'IT support; remote work on Windows servers',
+        exam: 'N+, Security+', osi: 'Application (L7)' },
+      { port: 5900, name: 'VNC',      proto: 'tcp',  desc: 'Virtual Network Computing — cross-platform remote desktop',
+        full: 'Open-standard remote desktop protocol that allows graphical control of a remote system. Platform-independent (works on Linux, macOS, Windows). Less secure than RDP without additional encryption.',
+        use: 'Cross-platform remote desktop; Linux GUI remote access',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 23,  name: 'TELNET',    proto: 'tcp',  desc: 'Unencrypted terminal — legacy remote CLI access',
+        full: 'Cleartext remote terminal access. No encryption. Replaced by SSH in all modern environments. Still tested on exams as the insecure alternative to SSH.',
+        use: 'Legacy device access; historical reference',
+        exam: 'N+, CCNA', osi: 'Application (L7)' },
+    ]
+  },
+  {
+    id: 'directory',
+    name: 'Directory & Auth',
+    desc: 'LDAP, Kerberos, RADIUS — identity and authentication services',
+    section: 'MANAGEMENT',
+    ports: [
+      { port: 389, name: 'LDAP',      proto: 'tcp',  desc: 'Lightweight Directory Access Protocol — query AD/directories',
+        full: 'Used to query and modify directory services like Microsoft Active Directory. Sends data in cleartext. Applications authenticate users and retrieve group membership via LDAP queries.',
+        use: 'Active Directory lookups; user authentication',
+        exam: 'N+, Security+', osi: 'Application (L7)' },
+      { port: 636, name: 'LDAPS',     proto: 'tcp',  desc: 'LDAP over SSL/TLS — encrypted directory queries',
+        full: 'LDAP secured with TLS/SSL encryption. Protects credentials and directory data in transit. Should be used instead of port 389 in any security-conscious environment.',
+        use: 'Secure Active Directory authentication',
+        exam: 'N+, Security+', osi: 'Application (L7)' },
+      { port: 88,  name: 'Kerberos',  proto: 'both', desc: 'Kerberos — Windows/AD ticket-based authentication',
+        full: 'The authentication protocol used by Active Directory. Issues "tickets" (TGT, service tickets) instead of sending passwords over the network. Requires synchronized clocks (±5 min). Vulnerable to Pass-the-Ticket and Golden Ticket attacks.',
+        use: 'Windows domain login; Active Directory authentication',
+        exam: 'N+, Security+', osi: 'Application (L7)' },
+      { port: 1812, name: 'RADIUS-Auth',proto: 'udp', desc: 'RADIUS — centralized network authentication',
+        full: 'Remote Authentication Dial-In User Service. Centralized AAA (Authentication, Authorization, Accounting) for network access. Used by VPNs, wireless controllers, and switches to authenticate users against a central server.',
+        use: 'Enterprise Wi-Fi authentication; VPN login',
+        exam: 'N+, Security+', osi: 'Application (L7)' },
+      { port: 1813, name: 'RADIUS-Acct',proto: 'udp', desc: 'RADIUS Accounting — logs session usage data',
+        full: 'RADIUS accounting records when users connect/disconnect, session duration, and data transferred. Used for billing, compliance logging, and security auditing.',
+        use: 'ISP billing; enterprise access logs',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 49,  name: 'TACACS+',   proto: 'tcp',  desc: 'Terminal Access Controller Access-Control — Cisco AAA',
+        full: 'Cisco\'s AAA protocol that separates Authentication, Authorization, and Accounting into independent services (unlike RADIUS which combines them). Encrypts the entire payload. Common on Cisco network devices.',
+        use: 'Cisco router/switch admin authentication',
+        exam: 'N+, CCNA', osi: 'Application (L7)' },
+    ]
+  },
+  {
+    id: 'file-share',
+    name: 'File Sharing',
+    desc: 'SMB, NFS, AFP — network file access protocols',
+    section: 'FILE SERVICES',
+    ports: [
+      { port: 445, name: 'SMB',       proto: 'tcp',  desc: 'Server Message Block — Windows file & printer sharing',
+        full: 'The protocol behind Windows file sharing, printer sharing, and named pipes. Runs directly over TCP/IP on port 445. Notorious for vulnerabilities — EternalBlue exploit used by WannaCry ransomware used SMB.',
+        use: 'Windows shared folders; printer sharing; Active Directory',
+        exam: 'N+, Security+', osi: 'Application (L7)' },
+      { port: 139, name: 'NetBIOS-SSN',proto: 'tcp', desc: 'NetBIOS Session Service — legacy Windows file sharing',
+        full: 'Legacy NetBIOS over TCP/IP session layer. Used by older SMB implementations. Port 445 replaced this for SMB in modern Windows; 139 remains for backward compatibility.',
+        use: 'Legacy Windows network shares',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 2049, name: 'NFS',      proto: 'both', desc: 'Network File System — Unix/Linux file sharing',
+        full: 'The standard file-sharing protocol for Unix and Linux systems. Allows remote filesystems to be mounted and used as if local. Common in enterprise Linux and VMware environments.',
+        use: 'Linux NAS; VMware datastore access',
+        exam: 'N+', osi: 'Application (L7)' },
+    ]
+  },
+  {
+    id: 'vpn-tunnel',
+    name: 'VPN & Tunneling',
+    desc: 'IPSec, L2TP, GRE — secure tunneling protocols',
+    section: 'SECURITY',
+    ports: [
+      { port: 500,  name: 'IKE/ISAKMP',proto: 'udp', desc: 'Internet Key Exchange — IPSec VPN negotiation',
+        full: 'IKE (Internet Key Exchange) negotiates the security associations for IPSec VPNs. Phase 1 establishes the IKE SA (management channel); Phase 2 establishes the IPSec SA (data channel). Critical for site-to-site VPNs.',
+        use: 'Cisco site-to-site VPN; IPSec client VPN',
+        exam: 'N+, CCNA, Security+', osi: 'Network (L3)' },
+      { port: 4500, name: 'IPSec-NAT', proto: 'udp', desc: 'IPSec NAT Traversal — VPN through NAT devices',
+        full: 'IPSec does not work well through NAT by default (it protects IP headers). NAT-T encapsulates IPSec packets inside UDP/4500 so they can traverse NAT devices.',
+        use: 'Remote-access IPSec VPN clients behind NAT',
+        exam: 'N+, Security+', osi: 'Network (L3)' },
+      { port: 1701, name: 'L2TP',     proto: 'udp',  desc: 'Layer 2 Tunneling Protocol — VPN tunneling (usually + IPSec)',
+        full: 'Creates a tunnel for PPP frames. Provides no encryption on its own — almost always combined with IPSec for security (L2TP/IPSec). Common in older Windows VPN clients.',
+        use: 'L2TP/IPSec Windows/mobile VPN clients',
+        exam: 'N+', osi: 'Data Link (L2)' },
+      { port: 1194, name: 'OpenVPN',  proto: 'both', desc: 'OpenVPN — open-source SSL/TLS VPN',
+        full: 'Open-source VPN using SSL/TLS for key exchange and can run on port 443 to bypass firewalls. Highly configurable. Common in enterprise and home VPN solutions.',
+        use: 'Enterprise remote access; home VPN servers',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 1723, name: 'PPTP',     proto: 'tcp',  desc: 'Point-to-Point Tunneling Protocol — legacy VPN (insecure)',
+        full: 'Microsoft\'s old VPN protocol. Fast but has known serious cryptographic weaknesses — MS-CHAPv2 can be cracked. Deprecated. Still appears on exams as the insecure VPN option.',
+        use: 'Legacy VPN (avoid); historical reference',
+        exam: 'N+', osi: 'Data Link (L2)' },
+    ]
+  },
+  {
+    id: 'routing',
+    name: 'Routing Protocols',
+    desc: 'BGP, OSPF, RIP — how routers share path information',
+    section: 'NETWORK LAYER',
+    ports: [
+      { port: 179,  name: 'BGP',      proto: 'tcp',  desc: 'Border Gateway Protocol — the routing protocol of the internet',
+        full: 'The exterior gateway protocol that routes traffic between autonomous systems (AS) on the internet. ISPs and large enterprises use BGP. Path-vector protocol — shares complete routes, not just metrics. Vulnerable to BGP hijacking.',
+        use: 'ISP peering; enterprise multi-homed routing',
+        exam: 'N+, CCNA', osi: 'Network (L3)' },
+      { port: 520,  name: 'RIP',      proto: 'udp',  desc: 'Routing Information Protocol — distance-vector routing (legacy)',
+        full: 'One of the oldest routing protocols. Uses hop count as its metric (max 15 hops). RIPv2 added multicast and VLSM support. Slow convergence. Largely replaced by OSPF and EIGRP in modern networks.',
+        use: 'Small/legacy networks; lab environments',
+        exam: 'N+, CCNA', osi: 'Network (L3)' },
+      { port: 521,  name: 'RIPng',    proto: 'udp',  desc: 'RIP next generation — RIP for IPv6',
+        full: 'The IPv6 version of RIP. Same distance-vector logic and hop count metric as RIPv2 but updated to support IPv6 addresses.',
+        use: 'Small IPv6 networks',
+        exam: 'N+', osi: 'Network (L3)' },
+    ]
+  },
+  {
+    id: 'monitoring',
+    name: 'Monitoring & Discovery',
+    desc: 'ICMP, NetFlow, Syslog — visibility into the network',
+    section: 'MANAGEMENT',
+    ports: [
+      { port: 0,    name: 'ICMP',     proto: 'n/a',  desc: 'Internet Control Message Protocol — ping, traceroute, errors',
+        full: 'Not TCP/UDP — ICMP is its own IP protocol (protocol number 1). Used for ping (echo request/reply), traceroute (TTL exceeded messages), and error reporting (destination unreachable, etc.). Often blocked by firewalls.',
+        use: 'Network testing; troubleshooting; traceroute',
+        exam: 'N+, CCNA, Security+', osi: 'Network (L3)' },
+      { port: 2055, name: 'NetFlow',  proto: 'udp',  desc: 'Cisco NetFlow — network traffic flow data collection',
+        full: 'Cisco\'s protocol for collecting IP traffic flow statistics. Routers/switches export flow records (source, destination, bytes, packets) to a NetFlow collector for analysis and capacity planning.',
+        use: 'Traffic analysis; bandwidth monitoring; security analysis',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 137,  name: 'NetBIOS-NS',proto: 'udp', desc: 'NetBIOS Name Service — Windows hostname resolution',
+        full: 'Part of the legacy NetBIOS suite. Resolves NetBIOS names (computer names) to IP addresses before DNS became standard in Windows networks. Still active in many Windows environments.',
+        use: 'Legacy Windows name resolution',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 138,  name: 'NetBIOS-DGM',proto: 'udp',desc: 'NetBIOS Datagram Service — connectionless messaging',
+        full: 'Provides connectionless datagram service for broadcast and multicast messaging in NetBIOS networks. Used for browser elections and domain browsing in older Windows networks.',
+        use: 'Legacy Windows network browsing',
+        exam: 'N+', osi: 'Application (L7)' },
+    ]
+  },
+  {
+    id: 'database',
+    name: 'Database',
+    desc: 'SQL Server, MySQL, Oracle — database connectivity ports',
+    section: 'SERVICES',
+    ports: [
+      { port: 1433, name: 'MSSQL',    proto: 'tcp',  desc: 'Microsoft SQL Server — database connections',
+        full: 'Default port for Microsoft SQL Server database connections. Applications connect here to query and write to MS SQL databases. A common attack target — should be firewall-restricted.',
+        use: 'Windows apps using SQL Server databases',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 3306, name: 'MySQL',    proto: 'tcp',  desc: 'MySQL / MariaDB — open-source database',
+        full: 'Default port for MySQL and MariaDB database server connections. The most common database backend for web applications (WordPress, Drupal, many others).',
+        use: 'Web application backends; LAMP stack',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 5432, name: 'PostgreSQL',proto: 'tcp', desc: 'PostgreSQL — advanced open-source relational database',
+        full: 'Default port for PostgreSQL database connections. Feature-rich, ACID-compliant open-source database. Common in enterprise applications and as a replacement for MySQL.',
+        use: 'Enterprise application backends',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 1521, name: 'Oracle DB', proto: 'tcp', desc: 'Oracle Database listener port',
+        full: 'Default listener port for Oracle Database connections. Oracle databases are common in large enterprise environments. The Oracle listener manages incoming client connections.',
+        use: 'Enterprise Oracle database applications',
+        exam: 'N+', osi: 'Application (L7)' },
+    ]
+  },
+  {
+    id: 'security-svc',
+    name: 'Security Services',
+    desc: 'Syslog-TLS, SFTP, IPSec — security-focused services',
+    section: 'SECURITY',
+    ports: [
+      { port: 989,  name: 'FTPS-Data',proto: 'tcp',  desc: 'FTP over SSL — secure FTP data channel',
+        full: 'FTP data connection secured with SSL/TLS (FTPS). Explicit FTPS uses standard FTP ports then upgrades with AUTH TLS command. Implicit FTPS connects directly to a TLS-wrapped port.',
+        use: 'Secure file transfer to legacy FTP servers',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 990,  name: 'FTPS-Ctrl',proto: 'tcp',  desc: 'FTP over SSL — secure FTP control channel',
+        full: 'Implicit FTPS control connection (encrypted from the start). Client connects to 990 for TLS-wrapped FTP commands. Less common than explicit FTPS on port 21.',
+        use: 'Implicit FTPS secure file transfer',
+        exam: 'N+', osi: 'Application (L7)' },
+      { port: 3868, name: 'Diameter', proto: 'tcp',  desc: 'Diameter — next-gen AAA protocol (replaces RADIUS)',
+        full: 'Successor to RADIUS used in 4G/LTE and modern telecom networks. Provides more reliable, TCP-based AAA. Supports mobile network authentication.',
+        use: 'LTE/4G mobile network authentication',
+        exam: 'N+', osi: 'Application (L7)' },
+    ]
+  },
+];
+
+// ============================================================
+//  STATE
+// ============================================================
+let activeCat = 'web';
+let activeProto = 'all';
+let searchTerm = '';
+let expandedCard = null;
+
+// Drill state
+let drillPool = [];
+let drillIndex = 0;
+let drillScore = 0;
+let drillTotal = 0;
+let drillAnswered = false;
+
+// ============================================================
+//  THEME
+// ============================================================
+function setTheme(theme, btn) {
+  document.body.className = theme;
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ============================================================
+//  BUILD CATEGORY NAV
+// ============================================================
+function buildCatNav() {
+  const list = document.getElementById('cat-list');
+  let html = '';
+  let lastSection = '';
+
+  categories.forEach(cat => {
+    if (cat.section !== lastSection) {
+      html += `<div class="cat-section-header">${cat.section}</div>`;
+      lastSection = cat.section;
+    }
+    const count = cat.ports.length;
+    html += `<button class="cat-btn ${cat.id === activeCat ? 'active' : ''}" onclick="selectCat('${cat.id}', this)">
+      ${cat.name}
+      <span class="cat-count">${count}</span>
+    </button>`;
+  });
+
+  list.innerHTML = html;
+}
+
+function selectCat(id, btn) {
+  activeCat = id;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  expandedCard = null;
+  renderPorts();
+}
+
+// ============================================================
+//  FILTERS
+// ============================================================
+function setProtoFilter(proto, btn) {
+  activeProto = proto;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPorts();
+}
+
+function applyFilters() {
+  searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+  renderPorts();
+}
+
+// ============================================================
+//  RENDER PORTS
+// ============================================================
+function getVisiblePorts() {
+  if (searchTerm) {
+    // Search across ALL categories
+    let all = [];
+    categories.forEach(cat => {
+      cat.ports.forEach(p => {
+        if (
+          p.name.toLowerCase().includes(searchTerm) ||
+          String(p.port).includes(searchTerm) ||
+          p.desc.toLowerCase().includes(searchTerm) ||
+          p.full.toLowerCase().includes(searchTerm)
+        ) {
+          all.push({ ...p, catName: cat.name });
+        }
+      });
+    });
+    if (activeProto !== 'all') all = all.filter(p => p.proto === activeProto || (activeProto === 'both' && p.proto === 'both'));
+    return { mode: 'search', ports: all };
+  }
+
+  const cat = categories.find(c => c.id === activeCat);
+  let ports = cat ? [...cat.ports] : [];
+  if (activeProto !== 'all') ports = ports.filter(p => p.proto === activeProto || (activeProto === 'both' && p.proto === 'both'));
+  return { mode: 'cat', cat, ports };
+}
+
+function renderPorts() {
+  const panel = document.getElementById('port-display');
+  const { mode, cat, ports } = getVisiblePorts();
+
+  document.getElementById('count-display').textContent = ports.length;
+
+  if (ports.length === 0) {
+    panel.innerHTML = `<div class="no-results">// NO ENTRIES MATCH FILTER — try a different search or protocol</div>`;
+    return;
+  }
+
+  let html = '';
+
+  if (mode === 'search') {
+    html += `<div class="category-heading">
+      <h2>SEARCH RESULTS</h2>
+      <span class="cat-desc">// "${searchTerm}" — ${ports.length} match${ports.length !== 1 ? 'es' : ''}</span>
+    </div>`;
+  } else if (cat) {
+    html += `<div class="category-heading">
+      <h2>${cat.name.toUpperCase()}</h2>
+      <span class="cat-desc">// ${cat.desc}</span>
+    </div>`;
+  }
+
+  html += `<div class="port-grid">`;
+  ports.forEach((p, i) => {
+    const protoClass = p.proto === 'both' ? 'both' : p.proto === 'n/a' ? 'both' : p.proto;
+    const protoLabel = p.proto === 'n/a' ? 'IP PROTO' : p.proto.toUpperCase();
+    const portDisplay = p.port === 0 ? 'N/A' : p.port;
+    const cardId = `card-${p.port}-${p.name.replace(/[^a-z0-9]/gi,'')}`;
+    const isExpanded = expandedCard === cardId;
+
+    html += `<div class="port-card" id="${cardId}" onclick="toggleCard('${cardId}')" style="animation-delay:${i * 0.03}s">
+      <div class="card-top">
+        <div class="port-number">${portDisplay}</div>
+        <div class="port-name">${p.name}</div>
+        <span class="proto-tag proto-${protoClass}">${protoLabel}</span>
+      </div>
+      <div class="port-desc">${p.desc}</div>
+      <div class="port-detail ${isExpanded ? 'open' : ''}">
+        <div class="detail-row">
+          <span class="detail-key">WHAT IT DOES</span>
+          <span class="detail-val">${p.full}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">REAL WORLD</span>
+          <span class="detail-val">${p.use}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">OSI LAYER</span>
+          <span class="detail-val">${p.osi}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">EXAM</span>
+          <span class="detail-val"><span class="exam-badge">${p.exam}</span></span>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  html += `</div>`;
+  panel.innerHTML = html;
+}
+
+function toggleCard(id) {
+  if (expandedCard === id) {
+    expandedCard = null;
+  } else {
+    expandedCard = id;
+  }
+  renderPorts();
+  // Scroll card into view
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 50);
+}
+
+// ============================================================
+//  DRILL MODE
+// ============================================================
+function buildDrillPool() {
+  let pool = [];
+  categories.forEach(cat => {
+    cat.ports.forEach(p => { if (p.port > 0) pool.push(p); });
+  });
+  // Shuffle
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool;
+}
+
+function getWrongChoices(correct, all, n = 3) {
+  const others = all.filter(p => p.name !== correct.name && p.port > 0);
+  const shuffled = others.sort(() => Math.random() - 0.5).slice(0, n);
+  return shuffled;
+}
+
+function startDrill() {
+  drillPool = buildDrillPool();
+  drillIndex = 0;
+  drillScore = 0;
+  drillTotal = 0;
+  drillAnswered = false;
+  document.getElementById('drill-overlay').classList.add('open');
+  showDrillQuestion();
+}
+
+function showDrillQuestion() {
+  if (drillIndex >= drillPool.length) { drillIndex = 0; }
+  const q = drillPool[drillIndex];
+  drillAnswered = false;
+
+  // Build all ports flat for wrong answers
+  let allPorts = [];
+  categories.forEach(cat => cat.ports.forEach(p => allPorts.push(p)));
+
+  // Randomly choose question TYPE: port→name or name→port
+  const questionType = Math.random() > 0.5 ? 'port-to-name' : 'name-to-port';
+
+  let questionText, questionSub, correctAnswer, wrongAnswers;
+
+  if (questionType === 'port-to-name') {
+    questionText = `PORT ${q.port}`;
+    questionSub = 'What protocol uses this port?';
+    correctAnswer = q.name;
+    wrongAnswers = getWrongChoices(q, allPorts).map(p => p.name);
+  } else {
+    questionText = q.name;
+    questionSub = 'What port number does this protocol use?';
+    correctAnswer = String(q.port);
+    wrongAnswers = getWrongChoices(q, allPorts).map(p => String(p.port));
+  }
+
+  document.getElementById('drill-q').textContent = questionText;
+  document.getElementById('drill-q-sub').textContent = questionSub;
+  document.getElementById('drill-feedback').textContent = '';
+  document.getElementById('drill-feedback').className = 'drill-feedback';
+
+  // Build choices
+  const choices = [correctAnswer, ...wrongAnswers].sort(() => Math.random() - 0.5);
+  let choicesHtml = '';
+  choices.forEach(c => {
+    choicesHtml += `<button class="drill-choice" onclick="checkDrillAnswer(this, '${c}', '${correctAnswer}')">${c}</button>`;
+  });
+  document.getElementById('drill-choices').innerHTML = choicesHtml;
+  updateDrillScore();
+}
+
+function checkDrillAnswer(btn, chosen, correct) {
+  if (drillAnswered) return;
+  drillAnswered = true;
+  drillTotal++;
+
+  const feedback = document.getElementById('drill-feedback');
+  const allChoices = document.querySelectorAll('.drill-choice');
+  allChoices.forEach(b => b.disabled = true);
+
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    feedback.textContent = '✓ CORRECT';
+    feedback.className = 'drill-feedback good';
+    drillScore++;
+  } else {
+    btn.classList.add('wrong');
+    feedback.textContent = `✗ WRONG — Answer: ${correct}`;
+    feedback.className = 'drill-feedback bad';
+    // Highlight correct
+    allChoices.forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+  }
+
+  updateDrillScore();
+}
+
+function nextDrill() {
+  drillIndex++;
+  showDrillQuestion();
+}
+
+function closeDrill() {
+  document.getElementById('drill-overlay').classList.remove('open');
+}
+
+function updateDrillScore() {
+  document.getElementById('drill-score-display').textContent = `${drillScore} / ${drillTotal}`;
+}
+
+// Close drill on overlay click
+document.getElementById('drill-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeDrill();
+});
+
+// ============================================================
+//  INIT
+// ============================================================
+buildCatNav();
+renderPorts();
+
+</script>
+</body>
+</html>
